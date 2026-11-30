@@ -341,63 +341,66 @@ const currentPath = Astro.url.pathname;
     {showPopup && (
       <!-- Announcement Popup Modal -->
       <div id="announcement-popup" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 backdrop-blur-sm transition-all duration-300 opacity-0 pointer-events-none">
-        <div class="relative bg-white rounded-2xl shadow-2xl max-w-[95vw] md:max-w-[960px] w-full mx-4 overflow-hidden transform scale-95 transition-all duration-300 flex flex-col max-h-[95vh]">
+        <div class="relative bg-white rounded-2xl shadow-2xl max-w-[95vw] md:max-w-[680px] w-full mx-4 overflow-hidden transform scale-95 transition-all duration-300 flex flex-col max-h-[95vh]">
           <!-- Close Button (Top-Right of Image) -->
-          <button id="close-popup-btn" class="absolute top-3 right-3 z-10 p-2 rounded-full bg-black/45 hover:bg-black/65 text-white transition-colors duration-150 focus:outline-none shadow-md" aria-label="Kapat">
+          <button id="close-popup-btn" class="absolute top-3 right-3 z-10 p-2 rounded-full bg-black/45 hover:bg-black/65 text-white transition-colors duration-150 focus:outline-none shadow-md cursor-pointer" aria-label="Kapat">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
 
-          <!-- Poster Image Container -->
-          <div class="overflow-y-auto flex-grow p-2 bg-slate-100 flex flex-col items-center">
-            <img src="/afis.png" alt="MESTEK'26 Sempozyum Programı" class="w-full h-auto object-contain rounded-lg shadow-sm" />
+          <!-- Booklet Cover Image Container -->
+          <div class="overflow-y-auto flex-grow p-3 bg-slate-100 flex flex-col items-center justify-center">
+            <a
+              href="/MESTEK26_Sempozyum_Kitapcigi.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block group"
+              title="Sempozyum Kitapçığını Görüntüle"
+            >
+              <img
+                src="/mestek-26-kitapcik.jpg"
+                alt="MESTEK'26 Sempozyum Kitapçığı"
+                class="max-h-[70vh] w-auto h-auto object-contain rounded-lg shadow-md group-hover:opacity-95 transition-opacity"
+              />
+            </a>
           </div>
 
           <!-- Controls Bar -->
-          <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-3.5">
-            <!-- Program Detayları -->
-            <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-center sm:justify-start">
-              <span class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
-                <Icon name="document" class="w-4.5 h-4.5 text-[#0B2545]" />
-                Program Detayları:
+          <div class="px-5 sm:px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-3.5">
+            <!-- Kitapçık İşlemleri -->
+            <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-center sm:justify-start">
+              <span class="text-sm font-bold text-slate-800 flex items-center gap-1.5 mr-1">
+                <Icon name="book-open" class="w-4.5 h-4.5 text-[#0B2545]" />
+                Sempozyum Kitapçığı:
               </span>
               <div class="flex items-center gap-2.5">
                 <a
-                  href="/mestek-26-program.pdf"
-                  download="mestek-26-program.pdf"
+                  href="/MESTEK26_Sempozyum_Kitapcigi.pdf"
                   target="_blank"
-                  class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 bg-[#0B2545] hover:bg-[#134074] text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition-all hover:shadow hover:-translate-y-0.5 active:translate-y-0"
-                  title="MESTEK'26 Programını İndir"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#0B2545] hover:bg-[#134074] text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition-all hover:shadow hover:-translate-y-0.5 active:translate-y-0"
+                  title="MESTEK'26 Sempozyum Kitapçığını Görüntüle"
                 >
-                  <span>Yüzyüze Program</span>
-                  <Icon name="download" class="w-4 h-4 text-blue-200" />
+                  <span>Görüntüle</span>
+                  <Icon name="external-link" class="w-4 h-4 text-blue-200" />
                 </a>
                 <a
-                  href="/mestek-26-cevrimici-program.pdf"
-                  download="mestek-26-cevrimici-program.pdf"
-                  target="_blank"
-                  class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 bg-[#0B2545] hover:bg-[#134074] text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition-all hover:shadow hover:-translate-y-0.5 active:translate-y-0"
-                  title="MESTEK'26 Çevrimiçi Programını İndir"
+                  href="/MESTEK26_Sempozyum_Kitapcigi.pdf"
+                  download="MESTEK26_Sempozyum_Kitapcigi.pdf"
+                  class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#134074] hover:bg-[#0B2545] text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition-all hover:shadow hover:-translate-y-0.5 active:translate-y-0"
+                  title="MESTEK'26 Sempozyum Kitapçığını İndir"
                 >
-                  <span>Çevrimiçi Program</span>
+                  <span>İndir</span>
                   <Icon name="download" class="w-4 h-4 text-blue-200" />
                 </a>
               </div>
             </div>
 
-            <!-- "Bir daha gösterme" seçeneği (şimdilik gizlendi) -->
-            <!--
-            <label class="hidden items-center gap-2.5 text-sm font-semibold text-slate-500 cursor-pointer select-none">
-              <input type="checkbox" id="dont-show-checkbox" class="w-4.5 h-4.5 text-[#0B2545] border-slate-350 rounded focus:ring-[#0B2545]" />
-              <span>Bir daha gösterme</span>
-            </label>
-            -->
-
             <!-- Kapat Butonu -->
             <button
               id="close-popup-bottom-btn"
-              class="w-full sm:w-auto px-6 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm rounded-xl transition-colors duration-150 inline-flex items-center justify-center"
+              class="w-full sm:w-auto px-6 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm rounded-xl transition-colors duration-150 inline-flex items-center justify-center cursor-pointer"
             >
               Kapat
             </button>

@@ -30,6 +30,6 @@ export const navItems: NavItem[] = [
   { name: "Katılım Payı", href: "/katilim-payi" },
   { name: "Hakkında", href: "/sempozyum-hakkinda" },
   { name: "Galeri", href: "/galeri" },
-  { name: "Ulaşım ve Konaklama", href: "/ulasim-ve-konaklama" },
+  { name: "Kitapçık", href: "/MESTEK26_Sempozyum_Kitapcigi.pdf", target: "_blank" },
   { name: "İletişim", href: "/iletisim" }
 ];
