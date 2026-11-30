@@ -341,7 +341,7 @@ const currentPath = Astro.url.pathname;
     {showPopup && (
       <!-- Announcement Popup Modal -->
       <div id="announcement-popup" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 backdrop-blur-sm transition-all duration-300 opacity-0 pointer-events-none">
-        <div class="relative bg-white rounded-2xl shadow-2xl max-w-[95vw] md:max-w-[680px] w-full mx-4 overflow-hidden transform scale-95 transition-all duration-300 flex flex-col max-h-[95vh]">
+        <div class="relative bg-white rounded-2xl shadow-2xl max-w-[95vw] md:max-w-[760px] w-full mx-4 overflow-hidden transform scale-95 transition-all duration-300 flex flex-col max-h-[95vh]">
           <!-- Close Button (Top-Right of Image) -->
           <button id="close-popup-btn" class="absolute top-3 right-3 z-10 p-2 rounded-full bg-black/45 hover:bg-black/65 text-white transition-colors duration-150 focus:outline-none shadow-md cursor-pointer" aria-label="Kapat">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -397,13 +397,23 @@ const currentPath = Astro.url.pathname;
               </div>
             </div>
 
-            <!-- Kapat Butonu -->
-            <button
-              id="close-popup-bottom-btn"
-              class="w-full sm:w-auto px-6 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm rounded-xl transition-colors duration-150 inline-flex items-center justify-center cursor-pointer"
-            >
-              Kapat
-            </button>
+            <!-- Sağ Butonlar -->
+            <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+              <button
+                id="dont-show-popup-btn"
+                type="button"
+                class="flex-1 sm:flex-initial px-4 py-2.5 text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 font-semibold text-xs sm:text-sm rounded-xl transition-colors duration-150 inline-flex items-center justify-center cursor-pointer whitespace-nowrap"
+              >
+                Tekrar Gösterme
+              </button>
+              <button
+                id="close-popup-bottom-btn"
+                type="button"
+                class="flex-1 sm:flex-initial px-6 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm rounded-xl transition-colors duration-150 inline-flex items-center justify-center cursor-pointer"
+              >
+                Kapat
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -444,9 +454,10 @@ const currentPath = Astro.url.pathname;
       const popup = document.getElementById('announcement-popup');
       const closeBtn = document.getElementById('close-popup-btn');
       const closeBottomBtn = document.getElementById('close-popup-bottom-btn');
+      const dontShowBtn = document.getElementById('dont-show-popup-btn');
 
       // Popup kapatıldıysa oturum boyunca (menü değişimlerinde ve yenilemelerde) tekrar açılmaz
-      const isClosed = sessionStorage.getItem('metesem_popup_closed') === 'true' || localStorage.getItem('metesem_hide_popup') === 'true';
+      const isClosed = sessionStorage.getItem('metesem_kitapcik_popup_closed') === 'true' || localStorage.getItem('metesem_hide_kitapcik_popup') === 'true';
 
       if (!isClosed && popup) {
         setTimeout(() => {
@@ -458,7 +469,7 @@ const currentPath = Astro.url.pathname;
       }
 
       function closePopup() {
-        sessionStorage.setItem('metesem_popup_closed', 'true');
+        sessionStorage.setItem('metesem_kitapcik_popup_closed', 'true');
         if (popup) {
           popup.classList.add('opacity-0', 'pointer-events-none');
           const modalBox = popup.querySelector('.transform');
@@ -469,6 +480,10 @@ const currentPath = Astro.url.pathname;
 
       closeBtn?.addEventListener('click', closePopup);
       closeBottomBtn?.addEventListener('click', closePopup);
+      dontShowBtn?.addEventListener('click', () => {
+        localStorage.setItem('metesem_hide_kitapcik_popup', 'true');
+        closePopup();
+      });
       popup?.addEventListener('click', (e) => {
         if (e.target === popup) {
           closePopup();
